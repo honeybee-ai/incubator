@@ -1,12 +1,10 @@
 # Incubator
 
-**Give your swarm shared memory.**
+[![Quality](https://github.com/honeybee-ai/incubator/actions/workflows/quality.yml/badge.svg)](https://github.com/honeybee-ai/incubator/actions/workflows/quality.yml)
+[![License: MIT](https://img.shields.io/github/license/honeybee-ai/incubator)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-339933)](package.json)
 
-When you spawn multiple AI agents to work on the same problem, they run blind. No awareness of what others are doing. They make decisions in isolation and commit to them — picking the same variable names, overwriting each other's files, duplicating work that's already done.
-
-Incubator is an MCP server that lets agents add live context to each other while running. No orchestrator deciding who does what. No pre-scripted roles. No sequential handoffs. Agents self-organize by reading each other's state, claiming resources before touching them, and sharing discoveries as they work.
-
-And anything that speaks HTTP can join the conversation.
+Incubator is an MCP server with a REST API and WebSocket push that gives concurrent AI agents a shared coordination layer: claims on resources, discoveries, state and events. Agents read each other's state and claim work before touching it, with no central orchestrator, and anything that speaks HTTP can join.
 
 ## The Problem
 
@@ -254,6 +252,8 @@ node dist/index.js --http --no-guard
 pnpm install
 pnpm run build
 ```
+
+Installing needs `@honeybee-ai/carapace` and `@honeybee-ai/hivemind-sdk` from a restricted npm scope, and `@agentcoordinationprotocol/spec` and `@agentcoordinationprotocol/sdk`, which the public registry does not currently serve. Until those resolve, `pnpm install` fails and CI checks workflow syntax only.
 
 ### Start the server
 
@@ -584,3 +584,7 @@ const results = await runner.spawnFromProtocol('protocol.acp.yml');
 ## Why "Incubator"
 
 Agents hatch ideas in isolation. Give them a shared space and they become a swarm.
+
+---
+
+By [ellyseum](https://github.com/ellyseum). This repository does not accept outside contributions; issues are welcome.
