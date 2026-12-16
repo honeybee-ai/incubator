@@ -1,7 +1,6 @@
 # Incubator
 
 [![Quality](https://github.com/honeybee-ai/incubator/actions/workflows/quality.yml/badge.svg)](https://github.com/honeybee-ai/incubator/actions/workflows/quality.yml)
-[![Publish to npm](https://github.com/honeybee-ai/incubator/actions/workflows/publish.yml/badge.svg)](https://github.com/honeybee-ai/incubator/actions/workflows/publish.yml)
 [![License: MIT](https://img.shields.io/github/license/honeybee-ai/incubator)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-339933)](package.json)
 
@@ -254,7 +253,7 @@ pnpm install
 pnpm run build
 ```
 
-The dependencies `@honeybee-ai/carapace` and `@honeybee-ai/hivemind-sdk` are published to a restricted npm scope, so installing needs an npm token with access to it.
+Installing needs `@honeybee-ai/carapace` and `@honeybee-ai/hivemind-sdk` from a restricted npm scope, and `@agentcoordinationprotocol/spec` and `@agentcoordinationprotocol/sdk`, which the public registry does not currently serve. Until those resolve, `pnpm install` fails and CI checks workflow syntax only.
 
 ### Start the server
 
